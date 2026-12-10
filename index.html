@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué puedo hacer en una empresa o proyecto</title>
+<meta name="description" content="Trabajo combinando comunicación, gestión de proyectos y herramientas digitales simples para ordenar operaciones, capacitar equipos y mejorar la presencia comercial.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Daniel Zen">
+<meta property="og:title" content="Daniel Zen — Qué puedo hacer en una empresa o proyecto">
+<meta property="og:description" content="Trabajo combinando comunicación, gestión de proyectos y herramientas digitales simples para ordenar operaciones, capacitar equipos y mejorar la presencia comercial.">
+<meta property="og:url" content="https://factoriazen-rgb.github.io/prof-daniel-zen/">
+<meta property="og:image" content="https://factoriazen-rgb.github.io/prof-daniel-zen/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daniel Zen — Qué puedo hacer en una empresa o proyecto">
+<meta name="twitter:description" content="Trabajo combinando comunicación, gestión de proyectos y herramientas digitales simples para ordenar operaciones, capacitar equipos y mejorar la presencia comercial.">
+<meta name="twitter:image" content="https://factoriazen-rgb.github.io/prof-daniel-zen/og-image.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230F766E'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='600' fill='%23FFFFFF'%3EDZ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Google+Sans+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --band: #F3F6F6;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #D1D5DB;
+  --accent: #0F766E;
+  --accent-text: #0B554F;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  padding: 56px var(--pad-x) 76px;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: clip;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.measure {
+  max-width: 66ch;
+}
+
+/* Hero */
+.hero {
+  grid-column: 1 / -1;
+  padding-bottom: 26px;
+}
+
+.hero h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 4.8vw, 60px);
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  margin: 0 0 14px;
+  color: var(--ink);
+  text-wrap: pretty;
+  max-width: 22ch;
+}
+
+.deck {
+  font-size: clamp(16.5px, 1.5vw, 19px);
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 0;
+  max-width: 62ch;
+  font-weight: 400;
+}
+
+/* Diagram band */
+.band {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  margin-inline: calc(-1 * var(--pad-x));
+  padding: 38px var(--pad-x);
+  background: var(--band);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  scroll-margin-top: 16px;
+}
+
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+.fig-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-bottom: 14px;
+}
+
+.fig-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+
+.fig-hint {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  color: var(--accent-text);
+  margin: 0;
+}
+
+.svg-bridge {
+  display: block;
+  height: auto;
+}
+
+.svg-bridge .node-group {
+  transition: opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.svg-bridge .node-group[data-target] {
+  cursor: pointer;
+}
+
+.svg-bridge .node-group[data-target]:focus-visible {
+  outline: none;
+}
+
+.svg-bridge .node-group[data-target]:focus-visible rect,
+.svg-bridge .node-group[data-target]:active rect {
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+@media (hover: hover) {
+  .svg-bridge .node-group[data-target]:hover rect {
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  .svg-bridge:hover .node-group:not(:hover) {
+    opacity: 0.72;
+  }
+}
+
+/* Sections */
+.sec {
+  grid-column: 1 / -1;
+  margin-top: 52px;
+}
+
+h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(25px, 2.6vw, 32px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+p {
+  margin: 0 0 14px;
+  color: var(--ink2);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Accordion toolbar & list */
+.sec-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 20px;
+}
+
+.btn-toggle {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--hair);
+  padding: 8px 13px;
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  color: var(--accent-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-toggle:hover,
+.btn-toggle:focus-visible {
+  border-color: var(--accent);
+  background: var(--band);
+  outline: none;
+}
+
+.accordion-list {
+  margin-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+details {
+  border-bottom: 1px solid var(--hair);
+  transition: background-color 0.35s ease;
+  scroll-margin-top: 24px;
+}
+
+details.is-highlighted {
+  background-color: var(--band);
+  padding-inline: 12px;
+  margin-inline: -12px;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 17.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:hover,
+summary:focus-visible {
+  color: var(--accent-text);
+  outline: none;
+}
+
+summary .sum-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+summary .sum-sub {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+summary .sum-icon {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--accent-text);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+details[open] summary .sum-icon::before {
+  content: "−";
+}
+
+details:not([open]) summary .sum-icon::before {
+  content: "+";
+}
+
+.details-body {
+  padding: 2px 0 22px;
+  max-width: 72ch;
+}
+
+.details-body ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.details-body li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.details-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+}
+
+/* Experience Micro-Summary */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 36px;
+  margin-top: 18px;
+}
+
+.exp-item {
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.exp-item h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.exp-item p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 0;
+}
+
+/* Minimal Footer */
+.footer-bar {
+  grid-column: 1 / -1;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+  font-size: 14.5px;
+  color: var(--mute);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.footer-bar a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-micro {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--hair);
+  padding: 6px 11px;
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--accent-text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-micro:hover,
+.btn-micro:focus-visible {
+  border-color: var(--accent);
+  background: var(--band);
+  outline: none;
+}
+
+.btn-micro svg,
+.quick-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Discreet floating utility bar (reveals on scroll) */
+.quick-bar {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: stretch;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--hair);
+  box-shadow: 0 4px 18px rgba(17, 24, 39, 0.08);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.quick-bar.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.quick-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 12px;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--hair);
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  color: var(--accent-text);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.quick-btn:last-child {
+  border-right: 0;
+}
+
+.quick-btn:hover,
+.quick-btn:focus-visible {
+  background: var(--band);
+  color: var(--ink);
+  outline: none;
+}
+
+.quick-btn--icon {
+  padding-inline: 11px;
+}
+
+/* Subtle copy/share confirmation toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px);
+  z-index: 50;
+  transform: translate(-50%, 8px);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  padding: 8px 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media screen and (max-width: 720px) {
+  :root {
+    --pad-x: clamp(18px, 5vw, 28px);
+  }
+  body {
+    padding: 34px var(--pad-x) 72px;
+  }
+  .band {
+    padding: 26px var(--pad-x);
+  }
+  .sec {
+    margin-top: 42px;
+  }
+  .exp-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .quick-bar {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, 10px);
+  }
+  .quick-bar.is-visible {
+    transform: translate(-50%, 0);
+  }
+}
+
+@media screen and (max-width: 520px) {
+  .band {
+    padding: 24px 8px;
+  }
+  .fig-header {
+    padding-inline: calc(var(--pad-x) - 8px);
+  }
+  .fig-title {
+    font-size: 17px;
+  }
+  summary {
+    font-size: 16.5px;
+    padding: 16px 0;
+  }
+  summary .sum-sub {
+    font-size: 14px;
+  }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  .btn-toggle, .fig-hint, .footer-actions, .quick-bar, .toast { display: none !important; }
+  img, svg { max-width: 100% !important; height: auto; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <h1>Qué puedo hacer en una empresa o proyecto</h1>
+    <p class="deck">Trabajo combinando comunicación, gestión de proyectos y herramientas digitales simples para ordenar operaciones, capacitar equipos y mejorar la presencia comercial.</p>
+  </header>
+
+  <section class="band" id="diagrama">
+    <figure>
+      <div class="fig-header">
+        <p class="fig-title">Integración de dos frentes: operación interna y comunicación hacia afuera</p>
+        <p class="fig-hint">Tocá un bloque para ir al detalle ↓</p>
+      </div>
+      <svg class="svg-bridge" viewBox="0 0 680 332" width="100%" role="img" aria-label="Diagrama de integración entre operación y tecnología, y comunicación y mercados">
+        <!-- Left column -->
+        <text x="20" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#111827">Operación y tecnología</text>
+        <line x1="20" y1="40" x2="215" y2="40" stroke="#D1D5DB" stroke-width="1"/>
+
+        <g class="node-group" data-target="area-1" tabindex="0" role="button">
+          <title>Automatización administrativa, reportes claros y consulta o registro de datos vía móvil</title>
+          <rect x="20" y="58" width="195" height="68" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="34" y="85" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Automatización y datos</text>
+          <text x="34" y="106" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4B5563">Registro operativo y procesos</text>
+        </g>
+
+        <g class="node-group" data-target="area-2" tabindex="0" role="button">
+          <title>Capacitación práctica en herramientas de IA para tareas administrativas y ahorro de costos</title>
+          <rect x="20" y="148" width="195" height="68" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="34" y="175" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#111827">Capacitación en IA</text>
+          <text x="34" y="196" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#4B5563">Ahorro de tiempo y costos</text>
+        </g>
+
+        <g class="node-group" data-target="area-3" tabindex="0" role="button">
+          <title>Coordinación entre áreas comerciales, operativas y equipos técnicos</title>
+          <rect x="20" y="238" width="195" height="68" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="34" y="265" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#111827">Gestión de proyectos</text>
+          <text x="34" y="286" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#4B5563">Puente negocio-sistemas</text>
+        </g>
+
+        <!-- Connectors left -->
+        <line x1="215" y1="92" x2="255" y2="165" stroke="#0F766E" stroke-width="1.5"/>
+        <line x1="215" y1="182" x2="255" y2="182" stroke="#0F766E" stroke-width="1.5"/>
+        <line x1="215" y1="272" x2="255" y2="199" stroke="#0F766E" stroke-width="1.5"/>
+
+        <!-- Center focal -->
+        <text x="340" y="114" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="500" letter-spacing="0.06em" fill="#0B554F">INTEGRACIÓN</text>
+        <g class="node-group">
+          <title>Integración entre operación, tecnología, gestión y comunicación comercial</title>
+          <rect x="255" y="126" width="170" height="112" fill="#0F766E"/>
+          <text x="340" y="169" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="600" fill="#FFFFFF">Daniel Zen</text>
+          <text x="340" y="193" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#E6F4F1">Integra operación,</text>
+          <text x="340" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#E6F4F1">sistemas y comunicación</text>
+        </g>
+
+        <!-- Connectors right -->
+        <line x1="425" y1="162" x2="465" y2="85" stroke="#0F766E" stroke-width="1.5"/>
+        <line x1="425" y1="175" x2="465" y2="151" stroke="#0F766E" stroke-width="1.5"/>
+        <line x1="425" y1="189" x2="465" y2="217" stroke="#0F766E" stroke-width="1.5"/>
+        <line x1="425" y1="202" x2="465" y2="283" stroke="#0F766E" stroke-width="1.5"/>
+
+        <!-- Right column -->
+        <text x="465" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#111827">Comunicación y mercados</text>
+        <line x1="465" y1="40" x2="660" y2="40" stroke="#D1D5DB" stroke-width="1"/>
+
+        <g class="node-group" data-target="area-4" tabindex="0" role="button">
+          <title>Anuncios en Meta Ads, páginas de captura, filtros y seguimiento por correo</title>
+          <rect x="465" y="58" width="195" height="54" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="479" y="81" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Marketing digital</text>
+          <text x="479" y="99" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#4B5563">Anuncios, webs y embudos</text>
+        </g>
+
+        <g class="node-group" data-target="area-5" tabindex="0" role="button">
+          <title>Comunicación institucional, streamings, ciclos de entrevistas y eventos</title>
+          <rect x="465" y="124" width="195" height="54" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="479" y="147" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Comunicación institucional</text>
+          <text x="479" y="165" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4B5563">Streaming, ciclo de entrevistas</text>
+        </g>
+
+        <g class="node-group" data-target="area-6" tabindex="0" role="button">
+          <title>Análisis de competencia, licitaciones, informes y relevamiento de campo en Argentina y Brasil</title>
+          <rect x="465" y="188" width="195" height="58" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="479" y="207" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Mercados y competencia</text>
+          <text x="479" y="224" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4B5563">Licitaciones, informes y</text>
+          <text x="479" y="238" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4B5563">análisis de campo</text>
+        </g>
+
+        <g class="node-group" data-target="area-7" tabindex="0" role="button">
+          <title>Presentaciones, presupuestos, web institucional y cartelería física</title>
+          <rect x="465" y="256" width="195" height="54" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="479" y="279" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600" fill="#111827">Imagen comercial</text>
+          <text x="479" y="297" font-family="Plus Jakarta Sans, sans-serif" font-size="12" fill="#4B5563">Web, gráfica y cartelería</text>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>Detalle por área</h2>
+    <div class="sec-bar">
+      <p class="measure" style="margin:0;">Hacé clic en cada área para desplegar ejemplos concretos.</p>
+      <button type="button" class="btn-toggle" id="toggleAllBtn">Desplegar todas</button>
+    </div>
+
+    <div class="accordion-list">
+
+      <details id="area-1">
+        <summary>
+          <span class="sum-left">
+            <span>1. Automatización de procesos y registro de datos</span>
+            <span class="sum-sub">Consulta o carga de datos vía móvil, reportes claros y menos tarea manual.</span>
+          </span>
+          <span class="sum-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Registro operativo y consulta vía móvil:</strong> Implementar herramientas simples (bots internos de mensajería o formularios móviles) para que un equipo en campo, planta o depósito registre datos y trazabilidad en tiempo real —seguimiento de lotes, hacienda, mercadería en tránsito o partes diarios— y consulte precios o stock al instante.</li>
+            <li><strong>Reportes de ventas y costos:</strong> Reunir datos dispersos en reportes claros y planillas automáticas para ver márgenes, rendimiento por producto o actividad y evolución de la caja.</li>
+            <li><strong>Automatización administrativa:</strong> Reducir la carga manual de remitos, facturas, guías o presupuestos repetitivos para evitar errores y ahorrar horas de trabajo.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="area-2">
+        <summary>
+          <span class="sum-left">
+            <span>2. Capacitación en IA aplicada al trabajo</span>
+            <span class="sum-sub">Uso práctico de inteligencia artificial para tareas administrativas y ahorro de costos.</span>
+          </span>
+          <span class="sum-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Entrenamiento para equipos administrativos:</strong> Talleres prácticos para que el personal use herramientas de IA en redacción, resumen de informes técnicos, análisis de planillas (costos, gastos o campañas) y respuestas frecuentes.</li>
+            <li><strong>Foco en tiempo y costos:</strong> Adaptar el uso de las herramientas a los procesos reales de cada empresa para reducir horas operativas sin incorporar software costoso.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="area-3">
+        <summary>
+          <span class="sum-left">
+            <span>3. Gestión de proyectos (Negocio y Tecnología)</span>
+            <span class="sum-sub">Coordinación entre áreas comerciales, operativas y equipos de desarrollo.</span>
+          </span>
+          <span class="sum-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Implementación de software:</strong> Relevamiento de requerimientos, priorización de tareas, seguimiento de entregas y trato directo con áreas de negocio (empresas de servicios, industria o agro) y programadores, en español, inglés o portugués.</li>
+            <li><strong>Adopción de herramientas:</strong> Acompañar a equipos técnicos o administrativos para que incorporen herramientas digitales en su rutina diaria sin fricciones.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="area-4">
+        <summary>
+          <span class="sum-left">
+            <span>4. Marketing digital y captación de clientes</span>
+            <span class="sum-sub">Anuncios, páginas de captura, filtros y seguimiento por correo.</span>
+          </span>
+          <span class="sum-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Embudos de venta:</strong> Conectar anuncios en Instagram y Facebook (Meta Ads) con páginas de aterrizaje rápidas y cuestionarios para filtrar consultas reales (por ejemplo, productores, distribuidores o clientes finales) antes de pasarlas a ventas.</li>
+            <li><strong>Boletines y seguimiento:</strong> Armar secuencias automáticas de correo para acompañar a posibles clientes hasta el cierre o el pedido de presupuesto.</li>
+            <li><strong>Comercio electrónico:</strong> Configurar tiendas online simples con cobros integrados y medición de resultados.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="area-5">
+        <summary>
+          <span class="sum-left">
+            <span>5. Comunicación institucional y contenidos</span>
+            <span class="sum-sub">Streamings, ciclos de entrevistas, publicaciones y claridad del mensaje comercial.</span>
+          </span>
+          <span class="sum-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Streamings, entrevistas y eventos:</strong> Producción, guionado y conducción de transmisiones institucionales, ciclos de entrevistas con directivos o referentes del sector y cobertura o moderación de eventos con criterio periodístico.</li>
+            <li><strong>Ordenamiento del mensaje comercial:</strong> Reestructurar cómo explica lo que hace una empresa industrial, agroindustrial, tecnológica o de servicios en su web, carpetas o reuniones, para que el cliente entienda el valor sin tecnicismos.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="area-6">
+        <summary>
+          <span class="sum-left">
+            <span>6. Investigación de mercados y análisis de competencia</span>
+            <span class="sum-sub">Relevamiento de proyectos, licitaciones y competidores en Argentina y Brasil.</span>
+          </span>
+          <span class="sum-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Análisis de competencia y precios:</strong> Comparar propuestas, posicionamiento, canales de venta y comunicación de competidores directos para detectar oportunidades.</li>
+            <li><strong>Licitaciones, informes y análisis de campo:</strong> Elaborar informes ejecutivos, relevar pliegos y proyectos, y hacer análisis de campo sobre mercados y proveedores —en Argentina o en Brasil, con manejo bilingüe de portugués— para respaldar decisiones.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details id="area-7">
+        <summary>
+          <span class="sum-left">
+            <span>7. Imagen comercial y cartelería</span>
+            <span class="sum-sub">Presentación digital y física unificada para empresas.</span>
+          </span>
+          <span class="sum-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="details-body">
+          <ul>
+            <li><strong>Material comercial:</strong> Ordenamiento de presentaciones ejecutivas, modelos de presupuestos y sitios web institucionales orientados a recibir pedidos de cotización.</li>
+            <li><strong>Señalética y gráfica física:</strong> Coordinación de cartelería exterior, señalética de planta, depósitos o establecimientos rurales y gráfica vehicular con proveedores especializados.</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Por qué puedo hacer cada cosa</h2>
+    <p class="measure">El recorrido práctico que respalda estas áreas.</p>
+    <div class="exp-grid">
+      <div class="exp-item">
+        <h3>Comunicación, periodismo y medios (20+ años)</h3>
+        <p>Licenciado en Comunicación Social (UNC), posgrado en Gestión Estratégica de las Comunicaciones (UB) y formación doctoral en Semiótica (UNC). Cofundador de <em>Diario Alfil</em>, ex <em>La Voz del Interior</em> y seis años como director periodístico de la revista institucional de Banco San Juan.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Gestión de proyectos y tecnología</h3>
+        <p>Experiencia como Project Manager y Product Owner en implementación de software, ordenamiento de datos y coordinación entre áreas de negocio y equipos técnicos en español, inglés y portugués.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Operación, comercio y marketing digital</h3>
+        <p>Gestión propia en gastronomía y comercio, implementación de bots de consulta y registro, automatización administrativa y embudos de venta con Meta Ads.</p>
+      </div>
+      <div class="exp-item">
+        <h3>Imagen comercial y mercados</h3>
+        <p>Coordinación de cartelería física, señalética e imagen institucional (<em>agencia mann</em>), además de análisis comercial y relevamiento de mercados en Argentina y Brasil.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <span>Daniel Zen · Córdoba, Argentina · <a href="mailto:zendaniel@gmail.com">zendaniel@gmail.com</a></span>
+    <div class="footer-actions">
+      <button type="button" class="btn-micro" data-action="copy-mail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+        <span>Copiar mail</span>
+      </button>
+      <button type="button" class="btn-micro" data-action="share-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>Compartir</span>
+      </button>
+    </div>
+  </footer>
+
+</main>
+
+<aside class="quick-bar" id="quickBar" aria-label="Acciones rápidas">
+  <button type="button" class="quick-btn" data-action="copy-mail" aria-label="Copiar correo electrónico">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+    <span>Mail</span>
+  </button>
+  <button type="button" class="quick-btn" data-action="share-link" aria-label="Compartir enlace">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    <span>Compartir</span>
+  </button>
+  <button type="button" class="quick-btn quick-btn--icon" data-action="to-diagram" aria-label="Volver al diagrama" title="Volver al diagrama">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  const EMAIL = 'zendaniel@gmail.com';
+  const nodes = document.querySelectorAll('.node-group[data-target]');
+  const allDetails = Array.from(document.querySelectorAll('.accordion-list details'));
+  const toggleBtn = document.getElementById('toggleAllBtn');
+  const quickBar = document.getElementById('quickBar');
+  const diagramEl = document.getElementById('diagrama');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add('is-open');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove('is-open');
+    }, 2200);
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function activateArea(id, smooth = true) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    target.open = true;
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
+    target.classList.add('is-highlighted');
+    setTimeout(() => target.classList.remove('is-highlighted'), 1600);
+    syncToggleLabel();
+  }
+
+  nodes.forEach((node) => {
+    node.addEventListener('click', () => activateArea(node.dataset.target));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateArea(node.dataset.target);
+      }
+    });
+  });
+
+  function syncToggleLabel() {
+    const allOpen = allDetails.every((d) => d.open);
+    toggleBtn.textContent = allOpen ? 'Cerrar todas' : 'Desplegar todas';
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const shouldOpen = !allDetails.every((d) => d.open);
+    allDetails.forEach((d) => { d.open = shouldOpen; });
+    syncToggleLabel();
+  });
+
+  allDetails.forEach((d) => d.addEventListener('toggle', syncToggleLabel));
+
+  // Deep-link support (e.g., #area-4)
+  if (window.location.hash && /^#area-[1-7]$/.test(window.location.hash)) {
+    const id = window.location.hash.slice(1);
+    requestAnimationFrame(() => activateArea(id, false));
+  }
+
+  // Discreet floating bar visibility: shows after scrolling past hero/diagram, hides when footer actions are in view
+  const footerEl = document.querySelector('.footer-bar');
+
+  function syncQuickBar() {
+    const threshold = Math.min(220, diagramEl ? diagramEl.offsetTop + 80 : 200);
+    const footerInView = footerEl ? footerEl.getBoundingClientRect().top < window.innerHeight - 16 : false;
+    quickBar.classList.toggle('is-visible', window.scrollY > threshold && !footerInView);
+  }
+
+  window.addEventListener('scroll', syncQuickBar, { passive: true });
+  window.addEventListener('resize', syncQuickBar, { passive: true });
+  syncQuickBar();
+
+  // Copy mail / Share / Back to diagram handlers
+  document.querySelectorAll('[data-action="copy-mail"]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(EMAIL);
+      showToast(ok ? 'Mail copiado: ' + EMAIL : EMAIL);
+    });
+  });
+
+  document.querySelectorAll('[data-action="share-link"]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Daniel Zen — Qué puedo hacer en una empresa o proyecto',
+        text: 'Operación, tecnología, gestión de proyectos y comunicación comercial.',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      const ok = await copyText(window.location.href);
+      showToast(ok ? 'Enlace copiado para compartir' : 'No se pudo copiar el enlace');
+    });
+  });
+
+  document.querySelectorAll('[data-action="to-diagram"]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (diagramEl) {
+        diagramEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
