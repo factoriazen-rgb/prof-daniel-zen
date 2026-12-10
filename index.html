@@ -33,6 +33,9 @@
   --hair: #D1D5DB;
   --accent: #0F766E;
   --accent-text: #0B554F;
+  --hl: #FEF08A;
+  --hl-active: #FDE047;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --pad-x: clamp(24px, 10.4vw, 112px);
 }
 
@@ -144,8 +147,21 @@ figure {
 }
 
 .svg-bridge .node-group {
-  transition: opacity 0.15s ease;
+  transition: opacity 0.2s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.svg-bridge .node-group rect {
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, fill 0.2s ease;
+}
+
+.svg-bridge .bridge-line {
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+}
+
+.svg-bridge .bridge-line.is-active {
+  stroke: var(--accent-text);
+  stroke-width: 2.3;
 }
 
 .svg-bridge .node-group[data-target] {
@@ -165,13 +181,90 @@ figure {
 @media (hover: hover) {
   .svg-bridge .node-group[data-target]:hover rect {
     stroke: var(--accent);
-    stroke-width: 1.5;
+    stroke-width: 1.6;
   }
 
   .svg-bridge:hover .node-group:not(:hover) {
     opacity: 0.72;
   }
 }
+
+/* Sober entrance & micro-motion choreography */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawConnector {
+  from {
+    stroke-dashoffset: 96;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes bodyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero h1 {
+  animation: fadeRise 0.55s var(--ease-editorial) both;
+}
+
+.hero .deck {
+  animation: fadeRise 0.55s var(--ease-editorial) 0.08s both;
+}
+
+.band {
+  animation: fadeInSoft 0.55s var(--ease-editorial) 0.14s both;
+}
+
+.svg-bridge .node-center {
+  animation: fadeInSoft 0.45s var(--ease-editorial) 0.18s both;
+}
+
+.svg-bridge .bridge-line {
+  stroke-dasharray: 96;
+  stroke-dashoffset: 0;
+  animation: drawConnector 0.55s var(--ease-editorial) 0.26s both;
+}
+
+.svg-bridge .node-group[data-target] {
+  animation: fadeInSoft 0.45s var(--ease-editorial) both;
+}
+
+.svg-bridge .node-group[data-target="area-1"] { animation-delay: 0.28s; }
+.svg-bridge .node-group[data-target="area-2"] { animation-delay: 0.33s; }
+.svg-bridge .node-group[data-target="area-3"] { animation-delay: 0.38s; }
+.svg-bridge .node-group[data-target="area-4"] { animation-delay: 0.28s; }
+.svg-bridge .node-group[data-target="area-5"] { animation-delay: 0.33s; }
+.svg-bridge .node-group[data-target="area-6"] { animation-delay: 0.38s; }
+.svg-bridge .node-group[data-target="area-7"] { animation-delay: 0.43s; }
 
 /* Sections */
 .sec {
@@ -279,7 +372,39 @@ summary:focus-visible {
 summary .sum-left {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
+}
+
+summary .sum-title-wrap {
+  display: block;
+}
+
+summary .sum-title {
+  display: inline;
+  padding: 1px 6px 2px;
+  border-radius: 2px;
+  color: var(--ink);
+  background-image: linear-gradient(180deg, transparent 14%, var(--hl) 14%, var(--hl) 94%, transparent 94%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.55s var(--ease-editorial), background-image 0.2s ease, color 0.15s ease;
+}
+
+html.js-anim details:not(.is-revealed) summary .sum-title {
+  background-size: 0% 100%;
+}
+
+details[open] summary .sum-title,
+summary:hover .sum-title,
+summary:focus-visible .sum-title {
+  background-image: linear-gradient(180deg, transparent 12%, var(--hl-active) 12%, var(--hl-active) 96%, transparent 96%);
+  color: var(--ink);
+}
+
+details.is-highlighted summary .sum-title {
+  background-image: linear-gradient(180deg, transparent 8%, var(--hl-active) 8%, var(--hl-active) 98%, transparent 98%);
 }
 
 summary .sum-sub {
@@ -295,6 +420,11 @@ summary .sum-icon {
   color: var(--accent-text);
   flex-shrink: 0;
   line-height: 1;
+  transition: transform 0.24s var(--ease-editorial), color 0.15s ease;
+}
+
+details[open] summary .sum-icon {
+  transform: rotate(180deg);
 }
 
 details[open] summary .sum-icon::before {
@@ -308,6 +438,10 @@ details:not([open]) summary .sum-icon::before {
 .details-body {
   padding: 2px 0 22px;
   max-width: 72ch;
+}
+
+details[open] .details-body {
+  animation: bodyReveal 0.28s var(--ease-editorial) both;
 }
 
 .details-body ul {
@@ -348,6 +482,12 @@ details:not([open]) summary .sum-icon::before {
 .exp-item {
   padding-top: 14px;
   border-top: 1px solid var(--hair);
+  transition: opacity 0.48s var(--ease-editorial), transform 0.48s var(--ease-editorial);
+}
+
+html.js-anim .exp-item:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
 .exp-item h3 {
@@ -557,12 +697,30 @@ details:not([open]) summary .sum-icon::before {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.js-anim details:not(.is-revealed) summary .sum-title {
+    background-size: 100% 100%;
+  }
+  html.js-anim .exp-item:not(.is-revealed) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media print {
   @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
   :root { --pad-x: 4mm; }
   html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
   .btn-toggle, .fig-hint, .footer-actions, .quick-bar, .toast { display: none !important; }
+  summary .sum-title { background-size: 100% 100% !important; }
+  .exp-item { opacity: 1 !important; transform: none !important; }
   img, svg { max-width: 100% !important; height: auto; }
 }
 </style>
@@ -608,13 +766,13 @@ details:not([open]) summary .sum-icon::before {
         </g>
 
         <!-- Connectors left -->
-        <line x1="215" y1="92" x2="255" y2="165" stroke="#0F766E" stroke-width="1.5"/>
-        <line x1="215" y1="182" x2="255" y2="182" stroke="#0F766E" stroke-width="1.5"/>
-        <line x1="215" y1="272" x2="255" y2="199" stroke="#0F766E" stroke-width="1.5"/>
+        <line class="bridge-line" data-for="area-1" x1="255" y1="165" x2="215" y2="92" stroke="#0F766E" stroke-width="1.5"/>
+        <line class="bridge-line" data-for="area-2" x1="255" y1="182" x2="215" y2="182" stroke="#0F766E" stroke-width="1.5"/>
+        <line class="bridge-line" data-for="area-3" x1="255" y1="199" x2="215" y2="272" stroke="#0F766E" stroke-width="1.5"/>
 
         <!-- Center focal -->
         <text x="340" y="114" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="10.5" font-weight="500" letter-spacing="0.06em" fill="#0B554F">INTEGRACIÓN</text>
-        <g class="node-group">
+        <g class="node-group node-center">
           <title>Integración entre operación, tecnología, gestión y comunicación comercial</title>
           <rect x="255" y="126" width="170" height="112" fill="#0F766E"/>
           <text x="340" y="169" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="600" fill="#FFFFFF">Daniel Zen</text>
@@ -623,10 +781,10 @@ details:not([open]) summary .sum-icon::before {
         </g>
 
         <!-- Connectors right -->
-        <line x1="425" y1="162" x2="465" y2="85" stroke="#0F766E" stroke-width="1.5"/>
-        <line x1="425" y1="175" x2="465" y2="151" stroke="#0F766E" stroke-width="1.5"/>
-        <line x1="425" y1="189" x2="465" y2="217" stroke="#0F766E" stroke-width="1.5"/>
-        <line x1="425" y1="202" x2="465" y2="283" stroke="#0F766E" stroke-width="1.5"/>
+        <line class="bridge-line" data-for="area-4" x1="425" y1="162" x2="465" y2="85" stroke="#0F766E" stroke-width="1.5"/>
+        <line class="bridge-line" data-for="area-5" x1="425" y1="175" x2="465" y2="151" stroke="#0F766E" stroke-width="1.5"/>
+        <line class="bridge-line" data-for="area-6" x1="425" y1="189" x2="465" y2="217" stroke="#0F766E" stroke-width="1.5"/>
+        <line class="bridge-line" data-for="area-7" x1="425" y1="202" x2="465" y2="283" stroke="#0F766E" stroke-width="1.5"/>
 
         <!-- Right column -->
         <text x="465" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#111827">Comunicación y mercados</text>
@@ -676,7 +834,7 @@ details:not([open]) summary .sum-icon::before {
       <details id="area-1">
         <summary>
           <span class="sum-left">
-            <span>1. Automatización de procesos y registro de datos</span>
+            <span class="sum-title-wrap"><span class="sum-title">1. Automatización de procesos y registro de datos</span></span>
             <span class="sum-sub">Consulta o carga de datos vía móvil, reportes claros y menos tarea manual.</span>
           </span>
           <span class="sum-icon" aria-hidden="true"></span>
@@ -693,7 +851,7 @@ details:not([open]) summary .sum-icon::before {
       <details id="area-2">
         <summary>
           <span class="sum-left">
-            <span>2. Capacitación en IA aplicada al trabajo</span>
+            <span class="sum-title-wrap"><span class="sum-title">2. Capacitación en IA aplicada al trabajo</span></span>
             <span class="sum-sub">Uso práctico de inteligencia artificial para tareas administrativas y ahorro de costos.</span>
           </span>
           <span class="sum-icon" aria-hidden="true"></span>
@@ -709,7 +867,7 @@ details:not([open]) summary .sum-icon::before {
       <details id="area-3">
         <summary>
           <span class="sum-left">
-            <span>3. Gestión de proyectos (Negocio y Tecnología)</span>
+            <span class="sum-title-wrap"><span class="sum-title">3. Gestión de proyectos (Negocio y Tecnología)</span></span>
             <span class="sum-sub">Coordinación entre áreas comerciales, operativas y equipos de desarrollo.</span>
           </span>
           <span class="sum-icon" aria-hidden="true"></span>
@@ -725,7 +883,7 @@ details:not([open]) summary .sum-icon::before {
       <details id="area-4">
         <summary>
           <span class="sum-left">
-            <span>4. Marketing digital y captación de clientes</span>
+            <span class="sum-title-wrap"><span class="sum-title">4. Marketing digital y captación de clientes</span></span>
             <span class="sum-sub">Anuncios, páginas de captura, filtros y seguimiento por correo.</span>
           </span>
           <span class="sum-icon" aria-hidden="true"></span>
@@ -742,7 +900,7 @@ details:not([open]) summary .sum-icon::before {
       <details id="area-5">
         <summary>
           <span class="sum-left">
-            <span>5. Comunicación institucional y contenidos</span>
+            <span class="sum-title-wrap"><span class="sum-title">5. Comunicación institucional y contenidos</span></span>
             <span class="sum-sub">Streamings, ciclos de entrevistas, publicaciones y claridad del mensaje comercial.</span>
           </span>
           <span class="sum-icon" aria-hidden="true"></span>
@@ -758,7 +916,7 @@ details:not([open]) summary .sum-icon::before {
       <details id="area-6">
         <summary>
           <span class="sum-left">
-            <span>6. Investigación de mercados y análisis de competencia</span>
+            <span class="sum-title-wrap"><span class="sum-title">6. Investigación de mercados y análisis de competencia</span></span>
             <span class="sum-sub">Relevamiento de proyectos, licitaciones y competidores en Argentina y Brasil.</span>
           </span>
           <span class="sum-icon" aria-hidden="true"></span>
@@ -774,7 +932,7 @@ details:not([open]) summary .sum-icon::before {
       <details id="area-7">
         <summary>
           <span class="sum-left">
-            <span>7. Imagen comercial y cartelería</span>
+            <span class="sum-title-wrap"><span class="sum-title">7. Imagen comercial y cartelería</span></span>
             <span class="sum-sub">Presentación digital y física unificada para empresas.</span>
           </span>
           <span class="sum-icon" aria-hidden="true"></span>
@@ -891,6 +1049,7 @@ details:not([open]) summary .sum-icon::before {
   function activateArea(id, smooth = true) {
     const target = document.getElementById(id);
     if (!target) return;
+    target.classList.add('is-revealed');
     target.open = true;
     target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
     target.classList.add('is-highlighted');
@@ -898,15 +1057,64 @@ details:not([open]) summary .sum-icon::before {
     syncToggleLabel();
   }
 
+  function setLineActive(id, active) {
+    const line = document.querySelector('.bridge-line[data-for="' + id + '"]');
+    if (line) line.classList.toggle('is-active', active);
+  }
+
   nodes.forEach((node) => {
-    node.addEventListener('click', () => activateArea(node.dataset.target));
+    const targetId = node.dataset.target;
+    node.addEventListener('click', () => activateArea(targetId));
+    node.addEventListener('mouseenter', () => setLineActive(targetId, true));
+    node.addEventListener('mouseleave', () => setLineActive(targetId, false));
+    node.addEventListener('focus', () => setLineActive(targetId, true));
+    node.addEventListener('blur', () => setLineActive(targetId, false));
     node.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        activateArea(node.dataset.target);
+        activateArea(targetId);
       }
     });
   });
+
+  // Sober scroll-reveal for yellow title highlights & experience cards
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const expItems = Array.from(document.querySelectorAll('.exp-item'));
+
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-anim');
+
+    const detailObserver = new IntersectionObserver((entries, obs) => {
+      let batchIndex = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const delay = batchIndex * 55;
+        batchIndex += 1;
+        setTimeout(() => el.classList.add('is-revealed'), delay);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+
+    allDetails.forEach((d) => detailObserver.observe(d));
+
+    const expObserver = new IntersectionObserver((entries, obs) => {
+      let batchIndex = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const delay = batchIndex * 65;
+        batchIndex += 1;
+        setTimeout(() => el.classList.add('is-revealed'), delay);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+
+    expItems.forEach((item) => expObserver.observe(item));
+  } else {
+    allDetails.forEach((d) => d.classList.add('is-revealed'));
+    expItems.forEach((item) => item.classList.add('is-revealed'));
+  }
 
   function syncToggleLabel() {
     const allOpen = allDetails.every((d) => d.open);
